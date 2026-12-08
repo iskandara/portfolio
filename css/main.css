@@ -98,6 +98,11 @@ h1{font-weight:600;font-size:clamp(3.6rem,11.4vw,10rem);line-height:.84;letter-s
 .hero-foot{margin-top:auto}
 .hero-foot .edge{height:clamp(70px,13vh,140px)}
 .strip{background:var(--cobalt);color:#fff;font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:15px 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.strip-scroll{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:0}
+.strip-scroll i{font-style:normal;width:20px;height:20px;background:var(--orange);color:var(--navy);display:grid;place-items:center;animation:nudge 1.1s steps(3) infinite}
+.strip-scroll:hover i{background:#fff}
+@keyframes nudge{50%{transform:translateY(3px)}}
+#wipe{position:fixed;inset:0;width:100vw;height:100vh;z-index:70;pointer-events:none}
 
 /* ---------- WORK ---------- */
 .work-top{background:var(--cobalt);color:#fff;padding:64px 0 36px}
@@ -370,6 +375,7 @@ body.has-bubble .work-link{cursor:none}
 }
 @media (prefers-reduced-motion:reduce){
   .track,.case,.case-scroll,body{transition:none}
+  .strip-scroll i{animation:none}
   .ch{animation:none;opacity:1;transform:none}
   .work{opacity:1;transform:none;transition:none}
   .nav-pill.ready{transition:none}

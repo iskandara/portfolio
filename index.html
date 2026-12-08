@@ -46,6 +46,7 @@
   </svg>
 
   <canvas id="trail" aria-hidden="true"></canvas>
+  <canvas id="wipe" aria-hidden="true"></canvas>
   <svg id="gazeSvg" aria-hidden="true">
     <path id="gazePath" d=""/>
     <g id="gazeNode"><rect class="gn-dot" x="-5" y="-5" width="10" height="10"/><rect class="gn-bg" x="12" y="6" width="80" height="20"/><text class="gn-txt" x="19" y="20">GAZE 0°</text></g>
@@ -78,7 +79,7 @@
         </div>
         <div class="hero-foot">
           <canvas class="edge" data-mode="up" data-cell="8" data-seed="1.7" aria-hidden="true"></canvas>
-          <div class="strip"><span>Move your cursor around the portrait</span><span class="strip-keys">Arrow keys or the menu to change page</span></div>
+          <div class="strip"><span class="strip-move">Move your cursor around the portrait</span><button class="strip-scroll" id="scrollHint" type="button">Scroll for work <i aria-hidden="true">&darr;</i></button><span class="strip-keys">Arrow keys or the menu to change page</span></div>
         </div>
       </section>
 
