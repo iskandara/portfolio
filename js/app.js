@@ -190,7 +190,7 @@ function renderCase(w){
     for(var x=0;x<cols;x++)for(var y=0;y<rows;y++){
       var n=fbm(x*.045+3.1,y*.06+1.7), fade=Math.min(1,x/(cols*.45));   /* dissolve toward the text side */
       var tt=thr(x,y);
-      if(n>.5 && (n-.5)*3.2*fade>tt*1.1){ ctx.fillStyle='#F4F0E4'; ctx.fillRect(x*cell,y*cell,cell-1,cell-1); }
+      if(n>.5 && (n-.5)*3.2*fade>tt*1.1){ ctx.fillStyle='#DCD2BC'; ctx.fillRect(x*cell,y*cell,cell-1,cell-1); }
       else if(n>.42 && (n-.4)*3*fade>tt*1.3){ ctx.fillStyle='#C7B993'; ctx.fillRect(x*cell,y*cell,cell-1,cell-1); }
     }
   }

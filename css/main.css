@@ -1,10 +1,10 @@
 /* ==========================================================
    aradnaksi — pixel system
-   Palette from the Maxpay reference: cream / navy / cobalt, orange as the single accent.
+   Palette from the Maxpay reference: white / navy / cobalt, orange as the single accent.
    Radius is 0 everywhere. Depth is a hard offset shadow, never a blur.
    ========================================================== */
 :root{
-  --cream:#EDEBE2; --paper:#F7F6F0; --navy:#12172A; --cobalt:#2A45FF; --orange:#FF5B1F; --tan:#DCD2BC;
+  --cream:#FFFFFF; --paper:#F5F5F2; --navy:#12172A; --cobalt:#2A45FF; --orange:#FF5B1F; --tan:#DCD2BC;
   --ink:#12172A; --ink-soft:#4A5068; --muted:#5C6178; --line:rgba(18,23,42,.18);
   --font:"Instrument Sans",system-ui,sans-serif;
   --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -13,7 +13,7 @@
   --bg:var(--cream); --fg:var(--navy);
 }
 body[data-page="about"],body[data-page="work"]{--bg:var(--cream);--fg:var(--navy)}
-body[data-page="story"]{--bg:var(--tan);--fg:var(--navy)}
+body[data-page="story"]{--bg:var(--cream);--fg:var(--navy)}
 body[data-page="chat"]{--bg:var(--navy);--fg:var(--cream)}
 
 *{box-sizing:border-box;margin:0;padding:0}
