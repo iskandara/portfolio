@@ -6,3 +6,5 @@ README.md
 .claude
 .git
 node_modules
+private
+.gitignore

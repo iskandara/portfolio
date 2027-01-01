@@ -7,6 +7,8 @@ var WORKS = [];
 /* ---------- icons ---------- */
 var IC_EXT='<svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>';
 
+var IC_LOCK='<svg class="px-lock" viewBox="0 0 11 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h5v1H3zM2 1h2v4H2zM7 1h2v4H7zM0 5h11v7H0z"/><path fill="var(--orange)" d="M5 7h1v3H5z"/></svg>';
+
 /* ---------- helpers ---------- */
 function stripProto(u){return (u||'').replace(/^https?:\/\//,'').replace(/\/$/,'');}
 function paras(t){return String(t||'').split(/\n\n+/).map(function(x){return '<p>'+x.replace(/\n/g,'<br>')+'</p>';}).join('');}
@@ -19,14 +21,14 @@ function imgframe(src,cls){
 /* ---------- work cards ---------- */
 function cardThumb(w){
   if(w.thumb) return '<div class="frame"><div class="frame-body"><img src="'+w.thumb+'" alt="'+w.title+'" loading="lazy" decoding="async"></div></div>';
-  return '<div class="frame frame--type"><div class="frame-body"><span class="frame-type">'+(w.url?stripProto(w.url).replace(/^www\./,''):w.title)+'</span></div></div>';
+  return '<div class="frame frame--type"><div class="frame-body">'+(w.locked?IC_LOCK:'')+'<span class="frame-type">'+(w.url?stripProto(w.url).replace(/^www\./,''):w.title)+'</span></div></div>';
 }
 function cardHTML(w){
   return '<article class="work" data-cat="'+w.cats.join(' ')+'" data-id="'+w.id+'">'
     +'<button class="work-link" type="button" data-open="'+w.id+'">'
     +'<div class="work-head"><div class="work-title-row"><span class="work-no" aria-hidden="true">'+pad2(WORKS.indexOf(w)+1)+'</span><span class="work-title">'+w.title+'</span></div>'
     +'<div class="work-right"><span class="work-cat">'+w.cat+'</span></div></div>'
-    +'<p class="work-desc">'+w.summary+'</p>'+cardThumb(w)+'<span class="work-more">Read the story</span></button></article>';
+    +'<p class="work-desc">'+(w.locked?'This project is password protected.':w.summary)+'</p>'+cardThumb(w)+'<span class="work-more">'+(w.locked?'Unlock the story':'Read the story')+'</span></button></article>';
 }
 /* rhythm: every third visible card is wide (image beside text, alternating sides); the rest are half width */
 function layoutCards(){
@@ -121,6 +123,26 @@ function renderSection(s){
       return '<div class="cs-block">'+(s.label?'<div class="cs-colors-label">'+s.label+'</div>':'')+'<div class="cs-color-groups">'+groups+'</div></div>';
     default: return '';
   }
+}
+function renderLock(w){
+  return '<header class="case-head case-lock">'
+    +'<h1 class="case-title">'+w.title+'</h1>'
+    +'<div class="case-headright"><span class="mark">Password protected</span>'
+      +'<form class="lock-form" id="lockForm"><label for="lockPass">Enter the password to read this project.</label>'
+      +'<div class="lock-row"><input id="lockPass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="lockMsg"><button class="btn" type="submit">Unlock</button></div>'
+      +'<p class="lock-msg" id="lockMsg" role="status"></p></form>'
+      +'<p class="lock-ask">Need the password? Write to <a href="mailto:iskandara@live.com">iskandara@live.com</a></p>'
+    +'</div></header>';
+}
+/* locked projects ship encrypted (scripts/lock-works.mjs); the password is the key, so a wrong one simply fails to decrypt */
+function unlockWorks(pass){
+  function bytes(s){ return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);}); }
+  return fetch('content/locked.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(function(l){
+    return crypto.subtle.importKey('raw',new TextEncoder().encode(pass.trim()),'PBKDF2',false,['deriveKey'])
+      .then(function(k){ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(l.salt),iterations:l.iter},k,{name:'AES-GCM',length:256},false,['decrypt']); })
+      .then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(l.iv)},k,bytes(l.data)).catch(function(){ throw new Error('password'); }); })
+      .then(function(d){ return JSON.parse(new TextDecoder().decode(d)); });
+  });
 }
 function renderCase(w){
   var head='<header class="case-head">'
@@ -390,7 +412,7 @@ function renderCase(w){
     var w=WORKS.find(function(x){return x.id===id;}); if(!w) return;
     var card=document.querySelector('.work[data-id="'+id+'"]');
     var r=card?card.getBoundingClientRect():{top:window.innerHeight/2,left:window.innerWidth/2,width:2,height:2};
-    inner.innerHTML=renderCase(w);
+    inner.innerHTML=w.locked?renderLock(w):renderCase(w);
     scroller.scrollTop=0; prog.style.setProperty('--p',0);
     overlay.hidden=false; overlay.setAttribute('aria-hidden','false');
     overlay.classList.remove('open');
@@ -404,6 +426,26 @@ function renderCase(w){
     if(!reduce) setBlock(24);
     requestAnimationFrame(function(){requestAnimationFrame(function(){ fullBox(); overlay.classList.add('open'); pixelSteps(FORM,80); });});
   };
+  /* one password opens every locked project, until the page is reloaded */
+  inner.addEventListener('submit',function(e){
+    if(e.target.id!=='lockForm') return;
+    e.preventDefault();
+    var id=openId, input=document.getElementById('lockPass'), msg=document.getElementById('lockMsg'), btn=e.target.querySelector('button');
+    btn.disabled=true; input.removeAttribute('aria-invalid'); msg.textContent='Checking\u2026';
+    unlockWorks(input.value).then(function(list){
+      list.forEach(function(w){ var i=WORKS.findIndex(function(x){return x.id===w.id;}); if(i>-1) WORKS[i]=w; });
+      if(openId!==id) return;
+      inner.innerHTML=renderCase(WORKS.find(function(x){return x.id===id;}));
+      scroller.scrollTop=0; pixelSteps(FORM,80);
+      var h=inner.querySelector('.case-title'); h.tabIndex=-1; h.focus({preventScroll:true});
+    }).catch(function(err){
+      btn.disabled=false;
+      if(err.message==='password'){ input.setAttribute('aria-invalid','true'); msg.textContent='That password is not right. Try again.'; input.select(); }
+      else msg.textContent='Could not load this project. Check your connection and try again.';
+    });
+  });
+  inner.addEventListener('keydown',function(e){ if(e.key==='Escape'&&e.target.id==='lockPass') closeCase(); });
+
   window.closeCase=function(instant){
     if(openId===null) return;
     var card=document.querySelector('.work[data-id="'+openId+'"]');

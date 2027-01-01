@@ -282,6 +282,20 @@ body.has-bubble .work-link{cursor:none}
 .case-inner{max-width:1080px;margin:0 auto;padding:56px 40px 70px}
 .mark{display:inline-block;background:var(--cobalt);color:#fff;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 9px}
 .case-head{display:grid;grid-template-columns:.82fr 1fr;gap:44px;align-items:start;padding-bottom:8px}
+.case-title:focus{outline:none}
+/* password-protected projects */
+.px-lock{width:33px;height:36px;color:#fff;position:relative;z-index:1}
+.frame-body:has(.px-lock){align-content:center;gap:16px}
+.lock-form{margin-top:18px}
+.lock-form label{display:block;font-size:1.08rem;margin-bottom:14px}
+.lock-row{display:flex;gap:10px;flex-wrap:wrap}
+.lock-row input{flex:1 1 200px;min-width:0;font:500 1rem var(--mono);color:var(--navy);background:var(--paper);border:2px solid var(--navy);border-radius:0;padding:12px 14px}
+.lock-row input:focus{outline:3px solid var(--cobalt);outline-offset:2px}
+.lock-row input[aria-invalid="true"]{border-color:var(--orange)}
+.lock-row .btn:disabled{opacity:.5;pointer-events:none}
+.lock-msg{font:500 .8rem var(--mono);min-height:1.5em;margin-top:12px}
+.lock-ask{color:var(--ink-soft);margin-top:18px}
+.lock-ask a{color:var(--cobalt)}
 .case-title{font-weight:600;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1;letter-spacing:-.045em}
 .case-title b{font-weight:700}
 .case-summary{font-size:1.1rem;line-height:1.55;color:var(--ink)}
