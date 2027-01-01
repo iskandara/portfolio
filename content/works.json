@@ -743,6 +743,57 @@
           "body": "What we shipped is a React site backed by Strapi that the ISSI team runs on their own. News, events, disciplines, gallery, and regulations all publish from the CMS in both languages, and the race hub and live indicator keep the front page current during events. I built it, but the point was to hand it over. The federation runs it now without me."
         }
       ]
+    },
+    {
+      "order": 9,
+      "id": "gofood-dira-test",
+      "title": "DIRA AI entry-point test",
+      "cat": "Unmoderated testing · dummy results",
+      "cats": [
+        "research"
+      ],
+      "locked": true
+    },
+    {
+      "order": 10,
+      "id": "gofood-verbatim-desk",
+      "title": "GoFood verbatim desk",
+      "cat": "Research tool · dummy data",
+      "cats": [
+        "research",
+        "design"
+      ],
+      "locked": true
+    },
+    {
+      "order": 11,
+      "id": "gofood-home",
+      "title": "GoFood Home research",
+      "cat": "Product research · dummy results",
+      "cats": [
+        "research"
+      ],
+      "locked": true
+    },
+    {
+      "order": 12,
+      "id": "gofood-solo-jogja",
+      "title": "Solo & Jogja focus groups",
+      "cat": "Product research · dummy results",
+      "cats": [
+        "research"
+      ],
+      "locked": true
+    },
+    {
+      "order": 13,
+      "id": "gofood-checkout-savings",
+      "title": "Checkout savings & Muraaah",
+      "cat": "Product research · dummy results",
+      "cats": [
+        "research"
+      ],
+      "locked": true
     }
   ]
 }
